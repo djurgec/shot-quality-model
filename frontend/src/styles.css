@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* Public Sans ships a working `tnum`, which the figures rely on. */
+@import "@fontsource-variable/public-sans/wght.css";
+
+/* Enamel is the page ground; cream is lettering and the court's own lines;
+   patina is secondary text; seam rules and divides; brass marks the current
+   selection and themes the browser's own surfaces.
+
+   Contrast on the enamel ground: cream 10.0:1, patina 7.1:1, brass 4.8:1;
+   enamel on brass 4.8:1. Seam is 1.9:1, so it never carries text. */
+@theme {
+  --color-enamel: #123f38;
+  --color-cream: #f1ede1;
+  --color-patina: #a9d2c5;
+  --color-seam: #3c6a60;
+  --color-brass: #c9a227;
+  --color-shade: #3b403f;
+
+  --font-sans: "Public Sans Variable", "Public Sans", system-ui, sans-serif;
+
+  --ease-board: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--color-enamel);
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-enamel);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Themed browser surfaces. */
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-enamel);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+
+  /* The plate is focusable for keyboard use; a pointer click should not
+     leave it ringed. */
+  #court:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  input {
+    caret-color: var(--color-brass);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-seam) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-seam);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-patina);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--color-cream);
+    text-decoration-color: var(--color-brass);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    color: var(--color-brass);
+  }
+}
+
+/* Rail / court / directory. The rail and directory give way first, so the
+   court keeps its width. Tailwind's `lg:` and `min-[...]` variants sort in a
+   fixed order that put the wide case before `lg`, hence the plain class. */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (width >= 64rem) {
+  .board {
+    grid-template-columns:
+      clamp(196px, 15vw, 214px)
+      minmax(0, 1fr)
+      clamp(360px, 31.5vw, 450px);
+  }
+}
+
+/* Below lg the rail scrolls horizontally; the fade signals it continues. */
+.strip {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black 26px,
+    black calc(100% - 26px),
+    transparent 100%
+  );
+}
+
+@media (width >= 64rem) {
+  .strip {
+    mask-image: none;
+  }
+}
+
+/* Letterspaced caps, used for labels throughout. */
+@utility cap {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* When a reading lands, each leader is clipped open from its label toward its
+   figure, and the figure fades in as its leader reaches it. Staggered by
+   `--row`, set per line in Parts.tsx. */
+@keyframes lead-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes figure-set {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.written .lead {
+  animation: lead-draw 340ms var(--ease-board) both;
+  animation-delay: calc(var(--row, 0) * 55ms);
+}
+
+.written .figure {
+  animation: figure-set 200ms linear both;
+  animation-delay: calc(var(--row, 0) * 55ms + 240ms);
+}
+
+.resolve {
+  animation: figure-set 240ms var(--ease-board) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .written .lead,
+  .written .figure,
+  .resolve {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+  * {
+    transition-duration: 1ms !important;
+  }
+}

@@ -14,7 +14,7 @@ PLAYER_AVG_MODEL_PATH = ROOT / "models" / "player_mode_avg.ubj"
 BOUNDS_PATH = ROOT / "shared" / "bounds.json"
 PLAYER_BOUNDS_PATH = ROOT / "shared" / "player_bounds.json"
 ROSTER_PATH = ROOT / "shared" / "player_zones.json"
-FRONTEND_DIR = ROOT / "frontend"
+FRONTEND_DIR = ROOT / "frontend" / "dist"
 SHARED_DIR = ROOT / "shared"
 ml = {}
 

@@ -1,5 +1,37 @@
+# --- secrets ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- data and training artifacts --------------------------------------------
 data/
-.idea/
-__pycache__/
-*.pyc
+mlruns/
 training/mlflow.db
+*.optuna.db
+
+# --- python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+# local environment for running the API outside Docker
+.venv*/
+
+# --- node and frontend build --------------------------------------------------
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vite/
+
+# --- editors and OS -----------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- local tooling ------------------------------------------------------------
+.claude/
+.mcp.json
+.impeccable/
+.taste-skill/
