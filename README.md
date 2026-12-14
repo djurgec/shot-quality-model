@@ -24,6 +24,7 @@ The trained models are stored with Git LFS, so it needs to be installed before c
 git lfs install
 
 git clone https://github.com/djurgec/shot-quality-model.git
+cd shot-quality-model
 
 docker compose up --build
 ```
@@ -146,7 +147,8 @@ The biggest improvement would be adding defender distance, since the difference 
 
 ```
 app/          FastAPI service (API, court geometry, feature definitions)
-frontend/     index.html, app.js, style.css
+frontend/     React + TypeScript app, built with Vite; the image builds it in
+              its own stage and ships only the static output
 shared/       JSON read by both the API and the browser
 models/       trained XGBoost models
 training/     data fetching, cleaning, tuning, evaluation
