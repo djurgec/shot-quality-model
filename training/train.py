@@ -1,3 +1,4 @@
+import json
 import mlflow
 import optuna
 import pandas as pd
@@ -11,6 +12,7 @@ import matplotlib.pyplot as plt
 from app.features import split_xy
 
 DATA_DIR = Path(__file__).parent.parent / "data"
+PARAMS_PATH = Path(__file__).parent / "shot_mode_params.json"
 
 
 def objective(trial):
@@ -52,6 +54,7 @@ if __name__ == '__main__':
     with mlflow.start_run(run_name='xgboost_optuna_study_finalv2'):
         study = optuna.create_study(direction='minimize')
         study.optimize(objective, n_trials=50)
+        PARAMS_PATH.write_text(json.dumps(study.best_params, indent=2) + "\n")
         mlflow.log_params({f"best_{k}": v for k, v in study.best_params.items()})
         mlflow.log_metric("best_val_brier", study.best_value)
         best = XGBClassifier(

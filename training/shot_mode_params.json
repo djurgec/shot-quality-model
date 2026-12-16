@@ -1,0 +1,7 @@
+{
+  "max_depth": 8,
+  "learning_rate": 0.025009206778816535,
+  "min_child_weight": 29,
+  "subsample": 0.9935500769169662,
+  "n_estimators": 155
+}
